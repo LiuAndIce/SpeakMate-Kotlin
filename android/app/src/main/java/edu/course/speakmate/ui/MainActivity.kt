@@ -316,8 +316,8 @@ class MainActivity : Activity() {
                 button("本地模拟开通 Plus") { confirm("模拟支付 ¥19.90？", "此操作仅修改本地会员状态，不产生真实扣款。") { repository.upgrade(); profile() } }
             }
             card {
-                label("API 服务尚待你填写", 18f, green, true)
-                label("请在后续填写服务地址、API Key、模型名称，并完成在线联调。默认均为空。", 13f, muted)
+                label("AI 服务", 18f, green, true)
+                label("本站服务地址已预填。使用在线 AI 时，填写站点访问口令并启用真实 API；本地示例无需口令。", 13f, muted)
                 button("配置 AI 服务") { apiDialog() }
                 button("查看对话历史") { page = "history"; history() }
                 button("清空对话历史") { confirm("清空全部对话？", "当前账户的对话记录及对话统计会被删除，表达本保留。") { repository.clearHistory(); activeSession = null; profile() } }
@@ -330,9 +330,9 @@ class MainActivity : Activity() {
         val settings = repository.api()
         val form = vertical().apply { setPadding(dp(20), dp(12), dp(20), 0) }
         form.label("填写完整的 HTTPS chat/completions 地址。只支持兼容该协议的服务，其他服务需调整适配器。", 13f, muted)
-        val endpoint = with(form) { input("API 地址（默认空）").apply { setText(settings.endpoint) } }
-        val key = with(form) { input("API Key（默认空）", true).apply { setText(settings.key) } }
-        val model = with(form) { input("模型名称（默认空）").apply { setText(settings.model) } }
+        val endpoint = with(form) { input("HTTPS 服务地址").apply { setText(settings.endpoint) } }
+        val key = with(form) { input("本站 AI 访问口令", true).apply { setText(settings.key) } }
+        val model = with(form) { input("模型名称").apply { setText(settings.model) } }
         val live = CheckBox(this).apply { text = "启用真实 API"; isChecked = settings.live }
         form.addView(live)
         val dialog = AlertDialog.Builder(this).setTitle("AI 服务配置").setView(form).setNegativeButton("取消", null).setPositiveButton("保存", null).create()

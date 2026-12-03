@@ -23,5 +23,5 @@ data class Message(val role: String, val text: String, val time: Long = System.c
 data class Session(val id: String, val sceneId: String, val title: String, val started: Long, val messages: List<Message>)
 data class Word(val expression: String, val meaning: String, val mastered: Boolean = false)
 data class User(val username: String, val nickname: String, val goal: String, val level: String, val salt: String, val passwordHash: String, val premium: Boolean = false)
-data class ApiSettings(val endpoint: String = "", val key: String = "", val model: String = "", val live: Boolean = false)
+data class ApiSettings(val endpoint: String = "https://speakmate.qirin.love/api/chat/completions", val key: String = "", val model: String = "deepseek-flash", val live: Boolean = false)
 data class LearningStats(val rounds: Int, val corrections: Int, val mastered: Int, val minutes: Int, val dailyRounds: List<Int>)

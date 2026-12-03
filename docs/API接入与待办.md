@@ -8,8 +8,8 @@
 
 ## 仍需要补齐
 
-- [ ] 确认已部署站点的最终访问域名、HTTPS 和当前运行版本，并记录实际部署流程。
-- [ ] Android“我的 → 配置 AI 服务”填写 `https://实际域名/api/chat/completions`、本站 AI 访问口令、`deepseek-flash`，启用真实 API。
+- [x] 确认已部署站点的访问域名和 HTTPS：`https://speakmate.qirin.love/`。
+- [ ] Android“我的 → 配置 AI 服务”填写本站 AI 访问口令并启用真实 API（地址和模型已预填）。
 - [ ] Android 手机验证连续三轮对话、词汇采集、网络失败及重试。
 - [ ] 实机验证语音授权、英语识别、TTS、跟读与进程终止后的数据恢复。
 - [ ] 补齐报告姓名、学号和班级，补充 Android 实机截图。

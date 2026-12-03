@@ -17,6 +17,9 @@ async function fixture(run, upstream) {
 test('无授权请求不会调用付费模型，静态目录不暴露凭证', async () => {
   await fixture(async ({ base, post }) => {
     assert.equal((await post('/api/chat/completions', body)).status, 401);
+    assert.equal((await fetch(base + '/manifest.webmanifest')).status, 200);
+    assert.equal((await fetch(base + '/icons/icon-192.png')).headers.get('content-type'), 'image/png');
+    assert.equal((await fetch(base + '/sw.js')).status, 200);
     for (const path of ['/.secrets/service.env', '/server/service.env.example', '/../.secrets/service.env']) assert.equal((await fetch(base + path)).status, 404);
     const status = await (await fetch(base + '/api/status')).json();
     assert.equal(status.authorized, false);

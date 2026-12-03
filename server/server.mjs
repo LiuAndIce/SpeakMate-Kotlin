@@ -147,6 +147,18 @@ export function createApp(config, upstream = fetch) {
         response.end(readFileSync(resolve(root, 'preview/index.html')));
         return;
       }
+      const publicFiles = {
+        '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'],
+        '/sw.js': ['sw.js', 'text/javascript; charset=utf-8'],
+        '/icons/icon-192.png': ['icons/icon-192.png', 'image/png'],
+        '/icons/icon-512.png': ['icons/icon-512.png', 'image/png'],
+      };
+      if (request.method === 'GET' && Object.hasOwn(publicFiles, url.pathname)) {
+        const [name, type] = publicFiles[url.pathname];
+        response.writeHead(200, { 'Content-Type': type });
+        response.end(readFileSync(resolve(root, 'preview', name)));
+        return;
+      }
       if (request.method === 'GET' && url.pathname === '/api/status') {
         json(200, { configured, authorized: authorized(request), model: config.model });
         return;

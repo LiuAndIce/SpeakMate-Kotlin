@@ -4,6 +4,8 @@
 
 SpeakMate 是一个 Kotlin Android 口语陪练课程项目，同时提供可在浏览器体验的交互版本。选择咖啡馆、机场、餐厅、酒店或职场情景，用英语和角色持续对话，查看中文纠错建议，收藏新表达，并在学习报告中回顾练习。网页和 Android 各自保存在本地的学习记录互不同步。
 
+**官网：** <https://speakmate.qirin.love/> · **Android 1.1.0：** [下载签名 APK](https://github.com/LiuAndIce/SpeakMate-Kotlin/releases/latest/download/SpeakMate-v1.1.0.apk) · **所有版本：** [Releases](https://github.com/LiuAndIce/SpeakMate-Kotlin/releases)
+
 ![语伴网页情景练习首页](docs/screenshots/home.png)
 
 ## 能做什么
@@ -22,6 +24,10 @@ SpeakMate 是一个 Kotlin Android 口语陪练课程项目，同时提供可在
 会员和付费流程仅为**本地课程模拟**，不产生真实扣款。网页本地账户不等于云端账户；在线 AI 使用单独的站点访问口令。语音跟读使用识别文字相似度，不是专业发音评测。
 
 ## 快速体验
+
+手机安装 APK 需要 Android 8.0 或以上；系统可能要求允许浏览器安装下载的应用。已安装课程调试 APK 的设备因签名不同，需要先卸载调试版，**卸载会删除该应用的本地学习记录**。从此正式版起，后续版本必须沿用同一发布签名才能覆盖升级。
+
+Windows 使用官网即可。在 Edge 或 Chrome 的地址栏/菜单中选择“安装语伴 SpeakMate”，可作为独立窗口使用；这是可安装网页应用，需要浏览器运行环境，**没有单独的 Windows `.exe`**。网页本地账户和 Android 账户数据不互通。
 
 需要 Node.js 22 或以上。仓库根目录运行：
 
@@ -42,7 +48,9 @@ cd android
 .\gradlew.bat testDebugUnitTest assembleDebug lintDebug
 ```
 
-新账户不会内置在线服务地址或密钥。使用自己部署的服务时，在“我的 → 配置 AI 服务”填写 `https://你的域名/api/chat/completions`、**本站访问口令**和 `deepseek-flash`。不要把 DeepSeek 官方 API Key 配进客户端。调试包使用开发签名，正式发布需要单独的发布签名和真机验收。
+新账户预填官网代理地址和 `deepseek-flash`，默认使用本地示例。使用在线服务时，在“我的 → 配置 AI 服务”填写**本站访问口令**并启用真实 API；口令由站点管理者提供。不要把 DeepSeek 官方 API Key 配进客户端。真机语音识别、朗读及在线对话仍取决于设备服务和网络环境。
+
+发布签名通过 `SPEAKMATE_KEYSTORE`、`SPEAKMATE_STORE_PASSWORD`、`SPEAKMATE_KEY_ALIAS`、`SPEAKMATE_KEY_PASSWORD` 环境变量提供，再运行 `assembleRelease`。密钥文件和密码必须离开公开仓库妥善备份；遗失后无法用同一包名覆盖升级已安装的正式版。
 
 ## 项目结构
 
